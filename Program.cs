@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Internal;
 
 namespace ProjektNr1_Kubala_NR75771
 {
@@ -125,11 +127,13 @@ namespace ProjektNr1_Kubala_NR75771
                     case ConsoleKey.E:
                         Console.WriteLine("to jest makieta");
                         //tutaj bedzie wywołanie metody:Watość wielomianu n-tego stopnia
+                        ObliczenieWartościWielomianu();
                         break;
 
                     case ConsoleKey.F:
                         Console.WriteLine("to jest makieta");
                         //tutaj bedzie wywołanie metody:Współczynnik netwona
+                        SymbolNewtona();
                         break;
 
                     case ConsoleKey.G:
@@ -389,6 +393,49 @@ namespace ProjektNr1_Kubala_NR75771
             return liczba;
 
         }
+        static void ŚredniaArytmetycznaWyrazówCiągu()
+        {
+            Console.BackgroundColor = ConsoleColor.Gray;
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Clear();
+            /* deklaracje zmiennych dla przechowania danych wejściowych i pośrednich 
+        * wyników obliczeń */
+            ushort n;
+            float a, Suma, ŚredniaArytmetyczna;
+            string textZaproszenia;
+            // wczytanie liczności ciągu liczbowego ze sprawdzenem warunku wejściowego
+            do
+            {
+                n = WczytajLiczbeNaturalna("Podaj liczność ciągu liczbowego 'n'");
+                // sprawdzenie warunku wejściowego
+                if (n == 0)
+                    Console.WriteLine("\n\tERROR: podana liczność ciągu liczbowego" +
+                    "nie spełnie warunku wejściowgo: n > 0");
+                Console.WriteLine("\n\tPonowenie podaj liczność ciągu liczbowego");
+
+            } while (n == 0);
+            // tutaj napewno n > 0
+            //Obliczenie licznika we wzorze na średniej arytmetyczna
+            Suma = 0.0F; //stan początkowy obliczeń
+            for (int i = 0; i <= n; i++);
+            {//zredagowanie zaproszenia dla podania wartości i-tegowyrazu ciągu
+                textZaproszenia = String.Format("Podaj wartość {0} - ego wyrazu" +
+                "ciągu liczbowego", i);
+                a = WczytajLiczbeRzeczywista(textZaproszenia);
+                //Iteracyjne sumowanie wyrazów ciagu
+                Suma = Suma + a;  // lub Suma += a;
+            }
+            //obliczenie średniej arytmetycznej
+            ŚredniaArytmetyczna = Suma / n;
+            // lub ŚredniaArytmetyczna = Suma / (float)n;
+            //wypisanie wyniku
+            Console.WriteLine("\n\n\tWYNIK średnia arytmetyczna wyrazów"+
+            "ciągu liczbowego (o liczności; {0}) jest równia : {1,6:F3}",n, ŚredniaArytmetyczna);
+
+            Console.WriteLine("\n\tdla kontuacji działania programu nacisnij dowolny klawisz");
+            //oczekiwanie na kliknięcie klawisza
+            Console.ReadKey();
+        }
         #endregion
         #region Metody kalkulatora indywidualnego
 
@@ -441,6 +488,90 @@ namespace ProjektNr1_Kubala_NR75771
                 Console.WriteLine("\n\n\tNaciśnij dowolny klawisz, aby wrócić...");
                 Console.ReadKey();
             }
-            #endregion
+        static void ObliczenieWartościWielomianu()
+        {
+            //zmiania koloru
+            Console.BackgroundColor = ConsoleColor.Green;
+            Console.ForegroundColor = ConsoleColor.Black;
+            Console.Clear();
+            /* deklaracje zmiennych dla przechowania danych wejścioweych i 
+            * pośrednich wyników obliczeń */
+            ushort n;
+            float a, X, Wx;
+            string textZaproszenia;
+            //wczytanie danych wejściowych
+            n = WczytajLiczbeNaturalna("Podaj stopień wielomianu 'n'");
+            X = WczytajLiczbeRzeczywista("Podaj wartość zmiennej niezależnej 'X'");
+            // oblicznie wartości wielomianu według schematu Hornera
+            Wx = 0.0F; // początkowy stan obliczeń 
+            for (int i = 0; i <= n; i++)
+            {//zredagowanie zaproszenia dla wczytanie wartości i-tego współczynnika
+                textZaproszenia = string.Format("Podaj wartość {0} - ego współczynnika " +
+                "wielomianu", n-i);
+                a = WczytajLiczbeRzeczywista(textZaproszenia);
+                // iteracyjne obliczenia wartości wielomianu
+                Wx = Wx * X + a;
+                
+            }
+            // wypisanie wyniku
+            Console.WriteLine("\n\n\tWYNIK: Obliczona wartość wielomianu " +
+            "(stopania: {0}) jest równa: {1, 8:F3}", n, Wx);
+            
+            Console.WriteLine("\n\tdla kontuacji działania programu nacisnij dowolny klawisz");
+            //oczekiwanie na kliknięcie klawisza
+            Console.ReadKey();
+            Console.BackgrondColor = ConsoleColor.Blue;
+            Console.BackgrondColor = ConsoleColor.Black;
+            Console.Clear();
+
         }
+        static void SymbolNewtona()
+        {
+            //zmiana koloróœ 
+            Console.Background = ConsoleColor.Gray;
+            Console.Forground = ConsoleColor.Black;
+            Console.Clear();
+            // deklaracja zmiennych dla przechowywania wczytania daych wejściowych
+            ushort n, k;
+            ushort SymbolNewtona;
+            //wczytanie danych wejściowych i sprawdzenie warunków wejściowych 
+            do
+            {
+                n = WczytajLiczbeNaturalna("Podaj wartość 'n'");
+                k = WczytajLiczbeNaturalna("Podaj wartość 'k'");
+                // sprawdzenie warunków wejściowych 
+                if (!(k >= 0) && (k <= n))
+                {
+                    Console.WriteLine("\n\tERROR: Podanie wartości dla 'n' i 'k'" +
+                    "nie spełniają warunków wejściowych: k >= 0 oraz k<=n");
+                    Console.WriteLine("Podaj te wartości ponownie!!!");
+
+                }
+            } while (!(k >= 0) && (k <= n));
+            // obliczenie wartości symbolu Newtona
+            SymbolNewtona = (ushort)(Silnia(n) / (Silnia(k) * Silnia(n - k)));
+
+            //wypisanie wyniku
+            Console.Write("\n\n\tWYNIK: obliczona wartość symbolu Newtona " +
+            "(dla pdanego n = {0} oraz k = {1}) jest równa : C({0}, {1}) = " +
+            "{2}", n, k, SymbolNewtona);
+
+            Console.WriteLine("\n\tDla kontuacji działania programu nacisnij dowolny klawisz");
+            //oczekiwanie na kliknięcie klawisza
+            Console.ReadKey();
+            Console.BackgrondColor = ConsoleColor.Blue;
+            Console.BackgrondColor = ConsoleColor.Black;
+            Console.Clear();
+        }
+        // deklaracja metody silna
+        static long Silnia(int n)
+        {if (n == 0)
+                return 1;
+        else
+                return n * Silnia(n - 1);
+
+        }
+
+        #endregion
+    }
     }
