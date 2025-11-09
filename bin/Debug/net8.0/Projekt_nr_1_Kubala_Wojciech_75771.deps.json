@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Projekt_nr_1_Kubala_Wojciech_75771/1.0.0": {
+        "runtime": {
+          "Projekt_nr_1_Kubala_Wojciech_75771.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Projekt_nr_1_Kubala_Wojciech_75771/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
